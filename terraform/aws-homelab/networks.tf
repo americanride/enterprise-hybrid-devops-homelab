@@ -47,9 +47,10 @@ resource "aws_subnet" "public" {
 resource "aws_subnet" "private" {
   count = length(var.private_subnet_cidrs)
 
-  vpc_id            = aws_vpc.homelab.id
-  cidr_block        = var.private_subnet_cidrs[count.index]
-  availability_zone = local.availability_zones[count.index]
+  vpc_id                  = aws_vpc.homelab.id
+  cidr_block              = var.private_subnet_cidrs[count.index]
+  availability_zone       = local.availability_zones[count.index]
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${var.project_name}-private-${count.index + 1}"
@@ -120,4 +121,34 @@ resource "aws_security_group" "internal" {
   }
 }
 
+# Elastic IP for NAT Gateway
+resource "aws_eip" "nat" {
+  domain = "vpc"
 
+  tags = {
+    Name = "${var.project_name}-nat-eip"
+  }
+}
+# NAT Gateway in the first public subnet
+resource "aws_nat_gateway" "homelab" {
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public[0].id
+
+  tags = {
+    Name = "${var.project_name}-nat-gateway"
+  }
+
+  depends_on = [
+    aws_internet_gateway.homelab,
+    aws_route_table_association.public
+  ]
+}
+
+# Route private subnet traffic through NAT Gateway
+resource "aws_route" "private_nat" {
+  count = length(aws_route_table.private)
+
+  route_table_id         = aws_route_table.private[count.index].id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.homelab.id
+}
