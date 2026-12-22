@@ -29,3 +29,9 @@ variable "private_subnet_cidrs" {
     "10.10.12.0/24"
   ]
 }
+
+variable "ssh_public_key" {
+  description = "SSH public key for EC2 access"
+  type        = string
+  sensitive   = true
+}
