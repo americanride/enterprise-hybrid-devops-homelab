@@ -20,10 +20,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      TF_VAR_ssh_public_key: ${{ vars.SSH_PUBLIC_KEY }}
-
-    env:
       TF_IN_AUTOMATION: "true"
+
+      TF_VAR_ssh_public_key: ${{ vars.SSH_PUBLIC_KEY }}
 
     defaults:
       run:

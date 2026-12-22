@@ -24,6 +24,7 @@ jobs:
     env:
       TF_VAR_ssh_public_key: ${{ vars.SSH_PUBLIC_KEY }}
 
+
     if: github.ref == 'refs/heads/main'
 
     defaults:
