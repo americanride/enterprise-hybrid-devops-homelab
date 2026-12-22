@@ -3,8 +3,8 @@ resource "aws_key_pair" "homelab" {
   public_key = var.ssh_public_key
 
   tags = {
-    Name    = "${var.project_name}-key"
-    Project = var.project_name
+    Name        = "${var.project_name}-key"
+    Project     = var.project_name
     Environment = "homelab"
   }
 }
