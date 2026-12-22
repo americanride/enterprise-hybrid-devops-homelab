@@ -5,5 +5,6 @@ resource "aws_key_pair" "homelab" {
   tags = {
     Name    = "${var.project_name}-key"
     Project = var.project_name
+    Environment = "homelab"
   }
 }
