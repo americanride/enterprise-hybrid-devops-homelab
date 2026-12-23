@@ -8,6 +8,14 @@ on:
     paths:
       - 'terraform/aws-homelab/**'
       - '.github/workflows/terraform-plan.yml'
+
+  pull_request:
+    branches:
+      -main
+    paths:
+      - 'terraform/aws-homelab/**'
+      - '.github/workflows/terraform-plan.yml'
+          
   workflow_dispatch:
 
 permissions:
