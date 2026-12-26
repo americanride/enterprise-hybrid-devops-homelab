@@ -35,3 +35,9 @@ variable "ssh_public_key" {
   type        = string
   sensitive   = true
 }
+
+variable "alert_email" {
+  description = "Email address for AWS SNS notifications"
+  type        = string
+  default     = ""
+}
